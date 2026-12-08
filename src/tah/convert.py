@@ -1,7 +1,7 @@
 """`tah convert`: IFC-deelmodellen -> .tah (niveau 1).
 
-Deze versie vult nodes.parquet (roadmap-stap 1.1). edges.parquet wordt met de
-juiste kolommen maar nog zonder rijen geschreven; dat volgt in stap 1.2 en 1.3.
+Vult nodes.parquet (roadmap-stap 1.1) en edges.parquet: relaties uit IFC
+(stap 1.2) en geometrisch afgeleide relaties tussen deelmodellen (stap 1.3).
 """
 from __future__ import annotations
 
@@ -11,13 +11,12 @@ from pathlib import Path
 from typing import Any
 
 import ifcopenshell
-import pyarrow as pa
 
 from . import TAH_VERSION, __version__
 from .config import laad_config
 from .container import schrijf_tah
-from .knopen import Deelmodel, knopen_tabel
-from .schema import EDGES
+from .knopen import Deelmodel, geometrie, knopen_tabel
+from .relaties import relaties_tabel
 
 
 def sha256(pad: Path) -> str:
@@ -75,15 +74,17 @@ def converteer(
             }
         )
 
-    nodes = knopen_tabel(modellen, config["nodes"]["fundering_klassen"])
-    edges = pa.Table.from_pylist([], schema=EDGES)
+    m = config["manifest"]
+    # Geometrie één keer per deelmodel berekenen; knopen en relaties gebruiken hem allebei.
+    vormen = {model.nummer: geometrie(model.ifc) for model in modellen}
+    nodes = knopen_tabel(modellen, config["nodes"]["fundering_klassen"], vormen)
+    edges = relaties_tabel(modellen, vormen, float(m["search_distance"]), config["edges"])
 
     projectnaam = config["project"]["name"]
     if not projectnaam:
         projecten = modellen[0].ifc.by_type("IfcProject")
         projectnaam = projecten[0].Name if projecten else ""
 
-    m = config["manifest"]
     manifest: dict[str, Any] = {
         "tah_version": TAH_VERSION,
         "conformance": 1,
