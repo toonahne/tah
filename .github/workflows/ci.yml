@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Geen modelbestanden in git
+        run: python scripts/check_geen_ifc.py
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Testmodellen ophalen (openbaar, CC BY 4.0)
+        run: python scripts/fetch_samples.py simple-scene
+
+      - name: Pakket installeren
+        if: hashFiles('pyproject.toml') != ''
+        run: pip install -e ".[test]"
+
+      - name: Tests
+        if: hashFiles('pyproject.toml') != ''
+        run: pytest -q
+
+      - name: End-to-end op Simple-Scene
+        if: hashFiles('pyproject.toml') != ''
+        run: |
+          tah convert samples/simple-scene/*.ifc -o simple-scene.tah
+          tah validate simple-scene.tah
+          tah info simple-scene.tah || true
+
+      - name: Resultaat bewaren
+        if: hashFiles('simple-scene.tah') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: simple-scene-tah
+          path: |
+            simple-scene.tah
+            simple-scene.rapport.json

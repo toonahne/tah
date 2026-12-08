@@ -1,0 +1,22 @@
+# Modelbestanden nooit in git (zie samples/README.md)
+*.ifc
+*.ifczip
+*.ifcxml
+*.tah
+*.rvt
+*.nwd
+*.nwc
+*.dwg
+samples/*/
+
+# Uitvoer
+*.rapport.json
+uitvoer/
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
