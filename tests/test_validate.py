@@ -66,3 +66,81 @@ def test_geen_zip(tmp_path):
     pad = tmp_path / "x.tah"
     pad.write_text("geen zip")
     assert not valideer(pad).geldig
+
+
+# --- controles op edges (stap 1.2/1.3) ---------------------------------------
+
+def _edge(source, target, relation, origin="geometry", cross_model=True, gap_min=0.0,
+          contact_area=0.0, status="geen_regel", edge_id=None):
+    return {
+        "edge_id": edge_id or f"{relation}|{source}|{target}",
+        "source": source, "target": target, "relation": relation, "origin": origin,
+        "cross_model": cross_model, "gap_min": gap_min, "contact_area": contact_area, "status": status,
+    }
+
+
+def _met_edges(tmp_path, edges):
+    pad = tmp_path / "x.tah"
+    nodes = pa.Table.from_pylist(
+        [_node("1:A", model="a.ifc"), _node("1:B", model="a.ifc"), _node("2:C", model="b.ifc")], schema=NODES
+    )
+    manifest = dict(_leeg_manifest(), search_distance=50.0)
+    schrijf_tah(pad, manifest, {"nodes": nodes, "edges": pa.Table.from_pylist(edges, schema=EDGES)})
+    return valideer(pad).fouten
+
+
+def test_goede_edges(tmp_path):
+    fouten = _met_edges(tmp_path, [
+        _edge("1:A", "2:C", "touches", contact_area=10.0),
+        _edge("1:A", "2:C", "intersects", gap_min=-5.0, status="doorsnijdt"),
+        _edge("2:C", "1:B", "near", gap_min=12.0),
+        _edge("1:A", "1:B", "connects", origin="ifc", cross_model=False, gap_min=None, contact_area=None, status=None),
+    ])
+    assert fouten == []
+
+
+def test_verwijzing_naar_onbekende_knoop(tmp_path):
+    fouten = _met_edges(tmp_path, [_edge("1:A", "9:X", "touches")])
+    assert [f.controle for f in fouten] == ["verwijzingen"]
+
+
+def test_onbekende_relatie_herkomst_en_status(tmp_path):
+    fouten = _met_edges(tmp_path, [_edge("1:A", "2:C", "rust_op", origin="schatting", status="prima")])
+    assert [f.controle for f in fouten] == ["toegestane waarden"] * 3
+
+
+def test_doorsnijdt_hoort_bij_negatieve_gap(tmp_path):
+    fouten = _met_edges(tmp_path, [
+        _edge("1:A", "2:C", "touches", gap_min=0.0, status="doorsnijdt"),
+        _edge("1:B", "2:C", "intersects", gap_min=-3.0, status="geen_regel"),
+    ])
+    assert {f.controle for f in fouten} == {"samenhang van maten"}
+    assert {f.rij for f in fouten} == {"touches|1:A|2:C", "intersects|1:B|2:C"}
+
+
+def test_near_met_raakvlak_of_buiten_zoekafstand(tmp_path):
+    fouten = _met_edges(tmp_path, [
+        _edge("1:A", "2:C", "near", gap_min=10.0, contact_area=5.0),
+        _edge("1:B", "2:C", "near", gap_min=80.0),
+    ])
+    assert len(fouten) == 2 and {f.controle for f in fouten} == {"samenhang van maten"}
+
+
+def test_cross_model_moet_kloppen(tmp_path):
+    fouten = _met_edges(tmp_path, [_edge("1:A", "1:B", "connects", origin="ifc", cross_model=True,
+                                         gap_min=None, contact_area=None, status=None)])
+    assert [f.controle for f in fouten] == ["samenhang van maten"]
+
+
+def test_relatie_met_zichzelf_en_dubbel(tmp_path):
+    fouten = _met_edges(tmp_path, [
+        _edge("1:A", "1:A", "touches", cross_model=False),
+        _edge("1:B", "2:C", "touches", edge_id="e1"),
+        _edge("1:B", "2:C", "touches", edge_id="e2"),
+    ])
+    assert sorted(f.controle for f in fouten) == ["sleutels", "verwijzingen"]
+
+
+def test_geometrische_relatie_zonder_maten(tmp_path):
+    fouten = _met_edges(tmp_path, [_edge("1:A", "2:C", "touches", gap_min=None, contact_area=None)])
+    assert len(fouten) == 2

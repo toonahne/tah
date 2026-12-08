@@ -19,6 +19,7 @@ import ifcopenshell.geom
 import ifcopenshell.util.element as ue
 import ifcopenshell.util.shape as ushape
 
+from .geometrie import driehoeken
 from .schema import NODES
 
 log = logging.getLogger(__name__)
@@ -163,14 +164,23 @@ def gewicht_kg(element) -> float | None:
     return None
 
 
-def geometrie(ifc: ifcopenshell.file) -> dict[int, tuple[list[float], float | None]]:
-    """Omhullende doos (mm, wereldcoördinaten) en volume (m³) per object-id."""
+@dataclass
+class Vorm:
+    """Geometrie van één object in wereldcoördinaten (mm)."""
+
+    bbox: list[float]
+    volume: float | None  # m³
+    driehoeken: np.ndarray  # (n, 3, 3), mm
+
+
+def geometrie(ifc: ifcopenshell.file) -> dict[int, Vorm]:
+    """Omhullende doos, volume en driehoeken per object-id."""
     producten = ifc.by_type("IfcProduct")
     if not producten:
         return {}
     settings = ifcopenshell.geom.settings()
     settings.set("use-world-coords", True)
-    uit: dict[int, tuple[list[float], float | None]] = {}
+    uit: dict[int, Vorm] = {}
     it = ifcopenshell.geom.iterator(settings, ifc, 1, include=producten)
     if not it.initialize():
         return uit
@@ -188,19 +198,24 @@ def geometrie(ifc: ifcopenshell.file) -> dict[int, tuple[list[float], float | No
             # Een negatief of nul volume betekent een open of omgekeerde vorm: onbekend.
             if volume is not None and volume <= 0:
                 volume = None
-            uit[shape.id] = (bbox, volume)
+            tris = driehoeken(verts * M_NAAR_MM, np.asarray(shape.geometry.faces))
+            uit[shape.id] = Vorm(bbox, volume, tris)
         if not it.next():
             break
     return uit
 
 
-def knopen_uit_model(model: Deelmodel, fundering_klassen: list[str]) -> list[dict[str, Any]]:
+def knopen_uit_model(
+    model: Deelmodel, fundering_klassen: list[str], geo: dict[int, Vorm] | None = None
+) -> list[dict[str, Any]]:
     ifc = model.ifc
-    geo = geometrie(ifc)
+    if geo is None:
+        geo = geometrie(ifc)
     rijen: list[dict[str, Any]] = []
     for el in ifc.by_type("IfcProduct"):
         psets = ue.get_psets(el, psets_only=True)
-        bbox, volume = geo.get(el.id(), (None, None))
+        vorm = geo.get(el.id())
+        bbox, volume = (vorm.bbox, vorm.volume) if vorm is not None else (None, None)
         node_id = maak_node_id(model.nummer, el.GlobalId)
         rijen.append(
             {
@@ -239,8 +254,14 @@ def _bestaat(ifc: ifcopenshell.file, klasse: str) -> bool:
         return False
 
 
-def knopen_tabel(modellen: list[Deelmodel], fundering_klassen: list[str]) -> pa.Table:
+def knopen_tabel(
+    modellen: list[Deelmodel],
+    fundering_klassen: list[str],
+    vormen: dict[int, dict[int, Vorm]] | None = None,
+) -> pa.Table:
+    """nodes.parquet. `vormen` = geometrie per modelnummer (wordt anders hier berekend)."""
     rijen: list[dict[str, Any]] = []
     for model in modellen:
-        rijen.extend(knopen_uit_model(model, fundering_klassen))
+        geo = vormen.get(model.nummer) if vormen is not None else None
+        rijen.extend(knopen_uit_model(model, fundering_klassen, geo))
     return pa.Table.from_pylist(rijen, schema=NODES)

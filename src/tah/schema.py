@@ -67,3 +67,14 @@ NIVEAU_BESTANDEN: dict[int, list[str]] = {
 }
 
 DISCIPLINES = ("bouwkundig", "constructief", "installaties", "prefab")
+
+# Toegestane waarden in edges.parquet (spec, hoofdstuk edges.parquet en Statuswaarden).
+RELATIES = (
+    "aggregates", "contained_in", "connects", "voids", "fills",
+    "touches", "intersects", "near", "supports", "penetrates",
+)
+HERKOMST = ("ifc", "geometry")
+STATUSSEN = (
+    "verbonden", "voeg_ok", "risico_te_smal", "risico_te_breed", "te_smal",
+    "te_breed", "ontbreekt", "onbereikbaar", "doorsnijdt", "geen_regel",
+)
