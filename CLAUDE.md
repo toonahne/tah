@@ -24,6 +24,7 @@ TAH (Topology, Adjacency & Hierarchy) is een open bestandsformaat voor relaties 
 - Python ≥ 3.10, IfcOpenShell voor IFC en geometrie, pyarrow voor Parquet.
 - Pakket in `src/tah/`, opdrachtregel `tah convert …`, `tah validate …`, `tah info …`.
 - Een `.tah` is een zip-archief met de indeling uit de specificatie.
+- Elk nieuw bronbestand (`.py`) begint met de SPDX-header uit `LICENSING.md` (AGPL-3.0-only, Toon Jonah Ahne).
 - Elke wijziging komt met tests in `tests/`. Draai `pytest` en de end-to-end-controle hieronder voordat je een PR opent:
   ```bash
   python scripts/fetch_samples.py simple-scene

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """`tah info`: korte samenvatting van een .tah."""
 from __future__ import annotations
 

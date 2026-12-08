@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Instellingen laden: standaard.toml uit het pakket, eventueel aangevuld met een eigen TOML."""
 from __future__ import annotations
 

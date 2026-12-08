@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Blokkeert IFC-bestanden in git.
 
 Testmodellen worden gedownload (scripts/fetch_samples.py) en nooit gecommit.

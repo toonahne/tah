@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """`tah convert`: IFC-deelmodellen -> .tah (niveau 1).
 
 Vult nodes.parquet (roadmap-stap 1.1) en edges.parquet: relaties uit IFC

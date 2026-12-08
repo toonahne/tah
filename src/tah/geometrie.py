@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Meetkunde tussen twee objecten: kleinste tussenruimte, doorsnijding en raakvlak.
 
 Alle maten in millimeter. Een object is een verzameling driehoeken (de

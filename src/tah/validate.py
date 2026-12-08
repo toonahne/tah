@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """`tah validate`: eerste, beperkte validator.
 
 Deze versie voert uit (nummers volgens de spec, hoofdstuk Validatie en niveaus):
