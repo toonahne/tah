@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Lezen en schrijven van een .tah-archief (zip met manifest.json en Parquet-tabellen)."""
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Stap 1.1: knopen (nodes.parquet) uit de IFC-deelmodellen halen.
 
 Elk IfcProduct uit een deelmodel wordt een knoop: bouwdelen, installatie-

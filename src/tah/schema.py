@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Kolommen en types van de TAH-tabellen, exact volgens spec/TAH-0.1.md.
 
 Vertaling van de spec-types naar Parquet (zie docs/SPEC-PUNTEN.md, S-02):

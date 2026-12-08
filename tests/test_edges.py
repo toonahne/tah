@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Stap 1.2 en 1.3: edges.parquet.
 
 Elke relatiesoort uit de spec wordt getest op de zelfgebouwde testmodellen

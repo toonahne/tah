@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Download de openbare IFC-testmodellen uit samples/bronnen.toml en controleer de sha256.
 
 Gebruik:  python scripts/fetch_samples.py [setnaam ...]

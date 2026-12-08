@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Toon Jonah Ahne
 """Opdrachtregel: `tah convert`, `tah validate`, `tah info`."""
 from __future__ import annotations
 

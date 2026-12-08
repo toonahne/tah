@@ -35,7 +35,10 @@ In deze repository staan **geen** IFC-bestanden. Testmodellen komen uitsluitend 
 
 ## Licenties
 
-- Specificatie (`spec/`): [Creative Commons Naamsvermelding 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.nl). Zie `LICENSE-SPEC`.
-- Code: Apache License 2.0. Zie `LICENSE`.
+- **Specificatie en documentatie** (`spec/`, `docs/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.nl). Iedereen mag het formaat vrij gebruiken en implementeren. Zie `LICENSE-SPEC`.
+- **Code** (`src/`, `tests/`, `scripts/`): [AGPL-3.0](LICENSE), of een commerciële licentie via licensing@tah.nl.
+- **De naam TAH**: niet vrij te gebruiken als productnaam of keurmerk. Zie [`TRADEMARKS.md`](TRADEMARKS.md).
 
-© 2026 Toon. TAH is een persoonlijk project, ontwikkeld in eigen tijd en met eigen middelen.
+Uitleg: [`LICENSING.md`](LICENSING.md). Bijdragen vallen onder de [CLA](CLA.md); wie een pull request indient, gaat daarmee akkoord. Regie over de specificatie: [`GOVERNANCE.md`](GOVERNANCE.md).
+
+© 2026 Toon Jonah Ahne. TAH is een persoonlijk project, ontwikkeld in eigen tijd en met eigen middelen.
