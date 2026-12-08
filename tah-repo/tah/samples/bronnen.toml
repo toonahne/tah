@@ -1,0 +1,42 @@
+# Openbare IFC-testmodellen voor TAH.
+#
+# ALLEEN modellen uit openbare bronnen met een open licentie.
+# Nooit modellen van werkgevers, klanten of echte projecten.
+# Nieuwe bron toevoegen? Vul licentie, herkomst en sha256 in.
+
+[[set]]
+naam = "simple-scene"
+omschrijving = "Eenvoudig vrijstaand huis, uitgesplitst in vier deelmodellen (architectuur, constructie, installaties, terrein). Ideaal voor snelle tests en CI."
+licentie = "CC BY 4.0"
+naamsvermelding = "(C) buildingSMART International Ltd., Sample-Test-Files"
+herkomst = "https://github.com/buildingSMART/Sample-Test-Files/tree/main/IFC%204.0.2.1%20(IFC%204%20ADD2%20TC1)/Simple-Scene"
+schema = "IFC4"
+basis_url = "https://raw.githubusercontent.com/buildingSMART/Sample-Test-Files/HEAD/IFC%204.0.2.1%20(IFC%204%20ADD2%20TC1)/Simple-Scene/"
+
+  [[set.bestand]]
+  naam = "Building-Architecture.ifc"
+  discipline = "architectuur"
+  sha256 = "8790a1e193e82b8e7e7f337ec2633cd40f2120590317a1443503a25b079e2e80"
+
+  [[set.bestand]]
+  naam = "Building-Structural.ifc"
+  discipline = "constructie"
+  sha256 = "903b5a005901397aa2b235daf6a60f46c099eae286cb01c815abf0a341707432"
+
+  [[set.bestand]]
+  naam = "Building-Hvac.ifc"
+  discipline = "installaties"
+  sha256 = "2c17ecad2b0fbd3335420ee42ba48963b5a395294e86bcdcfc786ee559f9a344"
+
+  [[set.bestand]]
+  naam = "Building-Landscaping.ifc"
+  discipline = "terrein"
+  sha256 = "937dc9c0e013b0dbbf56dc0fa0dc435efe16a2234cd364af820d2cf1deaa3d7f"
+
+# Grotere, realistischere set (handmatig downloaden, staat op Zenodo):
+# TUM GNI BIM Dataset: 7 gebouwen met een architectuur- én constructiemodel
+# van hetzelfde gebouw, CC BY 4.0.
+# Download: https://doi.org/10.5281/zenodo.19722011
+# Info:     https://github.com/ZijianWang-ZW/GNI-BIM-Dataset
+# Uitpakken naar samples/gni/ (map 2026_BIMprojects). Gebruik voor
+# realistische tests en voorbeelddata; niet in CI (te groot).
