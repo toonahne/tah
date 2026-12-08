@@ -1,0 +1,53 @@
+# Standaardinstellingen voor de TAH-converter.
+#
+# Alle voorbeeldwaarden uit de specificatie staan hier, nooit vast in de code.
+# Eigen waarden? Maak een eigen TOML-bestand met alleen de afwijkende
+# sleutels en geef het mee met:  tah convert ... --config mijn-project.toml
+
+[manifest]
+# Zoekafstand voor kandidaat-paren (mm). Spec: standaard 50 mm.
+search_distance = 50.0
+# Vrije werkruimte om een voeg te vullen (mm). Spec: standaard 300 mm.
+work_clearance = 300.0
+# "som" of "wortel". De spec noemt geen standaardwaarde (zie SPEC-PUNTEN S-07).
+tolerance_method = "som"
+# Straal waarbinnen objecten tot hetzelfde detail horen (mm). Spec: 500 mm.
+detail_radius = 500.0
+# Kleinste aantal objecten in een detail. Spec: 3.
+detail_min_members = 3
+# Afstand waarover een object bij inbrengen wordt gevolgd (mm). Spec: 1000 mm.
+insertion_travel = 1000.0
+# Kleinste marge waarbij een object nog in te brengen is (mm). Spec: 5 mm.
+min_insert_margin = 5.0
+# Marge waaronder een detail als knellend geldt (mm). Spec: 10 mm.
+tight_margin = 10.0
+# "uniform" of "normaal". De spec noemt geen standaardwaarde.
+tolerance_distribution = "uniform"
+# Koppeling BCF-status -> review. Per project in te vullen.
+bcf_status_map = {}
+
+[project]
+# Leeg laten = naam uit IfcProject van het eerste deelmodel.
+name = ""
+code = ""
+
+[discipline]
+# Discipline per deelmodel, herkend aan een stukje van de bestandsnaam
+# (hoofdletters tellen niet). De eerste treffer wint. Geen treffer = leeg.
+# Toegestane waarden volgens de spec: bouwkundig, constructief, installaties, prefab.
+# Een expliciete --discipline op de opdrachtregel gaat altijd voor.
+herkenning = [
+  ["architect", "bouwkundig"],
+  ["arch", "bouwkundig"],
+  ["bouwk", "bouwkundig"],
+  ["struct", "constructief"],
+  ["constr", "constructief"],
+  ["hvac", "installaties"],
+  ["mep", "installaties"],
+  ["install", "installaties"],
+  ["prefab", "prefab"],
+]
+
+[nodes]
+# Welke IFC-klassen als fundering gelden (is_foundation = ja).
+fundering_klassen = ["IfcFooting", "IfcPile", "IfcDeepFoundation"]
